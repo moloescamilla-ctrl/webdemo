@@ -13,7 +13,7 @@ import { PanelComentarios } from '@/features/revision/PanelComentarios'
 import { InvitarRevisorModal } from '@/features/revision/InvitarRevisorModal'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { formatCurrency, formatNumber, calcularVariacionMetodos } from '@/lib/utils'
+import { formatCurrency, formatNumber, calcularVariacionMetodos, redondearValorConcluido } from '@/lib/utils'
 import { ArrowLeft, Building2, TrendingUp, Loader2, AlertCircle, Pencil, FileDown, UserPlus, MessageSquare, Scale, AlertTriangle, CheckCircle2, Archive } from 'lucide-react'
 
 async function fetchBase64(url) {
@@ -581,23 +581,32 @@ export function ExpedienteDetallePage() {
               )}
 
               {/* Valor concluido elegido */}
-              {elegido && (
-                <div className="bg-[#1B2D4E] text-white rounded-md p-4">
-                  <p className="text-xs text-blue-300 uppercase tracking-wide mb-1">
-                    Valor concluido · {elegido.label}
-                  </p>
-                  <p className="text-2xl font-bold">{formatCurrency(elegido.valor)}</p>
-                  {esAutor && (
-                    <button
-                      onClick={() => handleElegirMetodo(null)}
-                      disabled={guardandoMetodo}
-                      className="text-xs text-blue-300 hover:text-white mt-2 underline disabled:opacity-50"
-                    >
-                      Cambiar método →
-                    </button>
-                  )}
-                </div>
-              )}
+              {elegido && (() => {
+                const valorRedondeado = redondearValorConcluido(elegido.valor)
+                const hayDiferencia = valorRedondeado !== elegido.valor
+                return (
+                  <div className="bg-[#1B2D4E] text-white rounded-md p-4">
+                    <p className="text-xs text-blue-300 uppercase tracking-wide mb-1">
+                      Valor concluido · {elegido.label}
+                    </p>
+                    <p className="text-2xl font-bold">{formatCurrency(valorRedondeado)}</p>
+                    {hayDiferencia && (
+                      <p className="text-xs text-blue-400 mt-1">
+                        Calculado: {formatCurrency(elegido.valor)} · redondeado para el dictamen
+                      </p>
+                    )}
+                    {esAutor && (
+                      <button
+                        onClick={() => handleElegirMetodo(null)}
+                        disabled={guardandoMetodo}
+                        className="text-xs text-blue-300 hover:text-white mt-2 underline disabled:opacity-50"
+                      >
+                        Cambiar método →
+                      </button>
+                    )}
+                  </div>
+                )
+              })()}
 
               {errorMetodo && (
                 <p className="text-xs text-red-600">{errorMetodo}</p>
