@@ -1,6 +1,7 @@
 import { Text, View } from '@react-pdf/renderer'
 import { styles, COLORES } from '../estilos'
 import { sa, formatCurrency, formatDate, numeroALetras } from '../utils'
+import { redondearValorConcluido } from '@/lib/utils'
 
 const CLAVE_LABEL = {
   fisico:      'Método Físico / Costos',
@@ -20,9 +21,10 @@ export default function Conclusion({ metodoFisico, metodoComparativo, metodoRent
   const metodoElegido = expediente?.metodo_elegido
   const elegido = metodoElegido ? metodos.find(m => m.clave === metodoElegido) : null
   const valores = metodos.map(m => Number(m.valor) || 0).filter(v => v > 0)
-  const valorComercial = elegido
-    ? Math.round(Number(elegido.valor) || 0)
+  const valorBase = elegido
+    ? (Number(elegido.valor) || 0)
     : valores.length > 0 ? valores[0] : 0
+  const valorComercial = redondearValorConcluido(valorBase) || valorBase
   const labelAdoptado = elegido ? CLAVE_LABEL[metodoElegido] : 'Primer método disponible'
 
   const variacion = valores.length >= 2

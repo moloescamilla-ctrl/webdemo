@@ -31,6 +31,14 @@ export function calcularVariacionMetodos(valores) {
   return ((max - min) / min) * 100
 }
 
+// Redondeo institucional para valor concluido (práctica SHF/INDAABIN):
+// < $5 M → redondea a miles; ≥ $5 M → redondea a decenas de miles.
+export function redondearValorConcluido(valor) {
+  if (!valor || valor <= 0) return valor
+  if (valor < 5_000_000) return Math.round(valor / 1_000)  * 1_000
+  return                        Math.round(valor / 10_000) * 10_000
+}
+
 // Dado el código de método y los objetos de cada método, devuelve el valor numérico.
 export function valorDeMetodo(clave, { metodoFisico, metodoComparativo, metodoRentas, metodoResidual }) {
   switch (clave) {

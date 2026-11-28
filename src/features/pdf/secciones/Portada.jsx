@@ -3,6 +3,7 @@ import { Text, View, Image } from '@react-pdf/renderer'
 import logoCovinsa from '@/assets/logo-covinsa.png'
 import { COLORES } from '../estilos'
 import { sa, formatDate, formatCurrency, formatNumber, numeroALetras } from '../utils'
+import { redondearValorConcluido } from '@/lib/utils'
 
 const PAD = 28
 
@@ -47,9 +48,12 @@ export default function Portada({
   }
   const metodoElegido = expediente?.metodo_elegido
   const valoresMetodos = Object.values(METODO_VALS).filter(v => v > 0)
-  const valorConcluido = metodoElegido && METODO_VALS[metodoElegido] > 0
-    ? Math.round(METODO_VALS[metodoElegido])
-    : valoresMetodos.length > 0 ? valoresMetodos[0] : 0
+  const valorConcluido = (() => {
+    const base = metodoElegido && METODO_VALS[metodoElegido] > 0
+      ? METODO_VALS[metodoElegido]
+      : valoresMetodos.length > 0 ? valoresMetodos[0] : 0
+    return redondearValorConcluido(base) || base
+  })()
 
   const anoTerminacion = metodoFisico?.edad_anios
     ? String(new Date().getFullYear() - Math.round(Number(metodoFisico.edad_anios)))
