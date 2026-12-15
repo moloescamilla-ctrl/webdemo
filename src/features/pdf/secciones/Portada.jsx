@@ -205,7 +205,7 @@ export default function Portada({
       {/* ── Firma ── */}
       <View style={{ marginTop: 4, alignItems: 'center' }}>
         {firmaPerito && (
-          <Image src={firmaPerito} style={{ width: 120, height: 40, objectFit: 'contain', marginBottom: 2 }} />
+          <Image src={firmaPerito} style={{ width: 180, height: 72, objectFit: 'contain', marginBottom: 2 }} />
         )}
         <View style={{ borderTopWidth: 0.5, borderTopColor: COLORES.texto, paddingTop: 4, width: 220, alignItems: 'center' }}>
           <Text style={{ fontSize: 8.5, fontFamily: 'Roboto', fontWeight: 'bold', color: COLORES.texto, textAlign: 'center' }}>
