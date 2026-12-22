@@ -1,25 +1,18 @@
 import { View, Image, Text, Page } from '@react-pdf/renderer'
-import { styles, COLORES } from '../estilos'
+import { styles } from '../estilos'
+import { PiePagina } from './PiePagina'
 
-export default function CedulaProfesional({ cedulaSrc }) {
+export default function CedulaProfesional({ cedulaSrc, expediente }) {
   if (!cedulaSrc) return null
 
   return (
-    <Page size="LETTER" style={{ margin: 0, padding: 0 }}>
-      <View style={{
-        backgroundColor: COLORES.primario,
-        paddingVertical: 6,
-        paddingHorizontal: 18,
-      }}>
-        <Text style={{ fontSize: 9, color: '#FFFFFF', fontFamily: 'Roboto', fontWeight: 'bold', letterSpacing: 0.5 }}>
-          CÉDULA PROFESIONAL DEL PERITO VALUADOR
-        </Text>
-      </View>
-
+    <Page size="LETTER" style={styles.pagina}>
+      <Text style={styles.seccionTitulo}>18. CÉDULA PROFESIONAL DEL PERITO VALUADOR</Text>
       <Image
         src={cedulaSrc}
-        style={{ width: '100%', flex: 1, objectFit: 'contain' }}
+        style={{ width: '100%', flex: 1, objectFit: 'contain', marginTop: 4 }}
       />
+      <PiePagina expediente={expediente} />
     </Page>
   )
 }

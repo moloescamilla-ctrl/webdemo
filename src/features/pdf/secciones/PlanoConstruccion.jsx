@@ -1,27 +1,18 @@
 import { View, Image, Text, Page } from '@react-pdf/renderer'
-import { styles, COLORES } from '../estilos'
+import { styles } from '../estilos'
+import { PiePagina } from './PiePagina'
 
-export default function PlanoConstruccion({ planoSrc }) {
+export default function PlanoConstruccion({ planoSrc, expediente }) {
   if (!planoSrc) return null
 
   return (
-    <Page size="LETTER" style={{ margin: 0, padding: 0 }}>
-      {/* Encabezado delgado */}
-      <View style={{
-        backgroundColor: COLORES.primario,
-        paddingVertical: 6,
-        paddingHorizontal: 18,
-      }}>
-        <Text style={{ fontSize: 9, color: '#FFFFFF', fontFamily: 'Roboto', fontWeight: 'bold', letterSpacing: 0.5 }}>
-          16. CROQUIS / PLANO DE LA PROPIEDAD
-        </Text>
-      </View>
-
-      {/* Imagen a toda la página restante */}
+    <Page size="LETTER" style={styles.pagina}>
+      <Text style={styles.seccionTitulo}>17. CROQUIS / PLANO DE LA PROPIEDAD</Text>
       <Image
         src={planoSrc}
-        style={{ width: '100%', flex: 1, objectFit: 'contain' }}
+        style={{ width: '100%', flex: 1, objectFit: 'contain', marginTop: 4 }}
       />
+      <PiePagina expediente={expediente} />
     </Page>
   )
 }

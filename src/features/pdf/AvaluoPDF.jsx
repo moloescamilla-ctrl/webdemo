@@ -106,11 +106,11 @@ export function AvaluoPDF({ datos }) {
         <PiePagina expediente={expediente} />
       </Page>
 
-      {/* Plano / croquis de la propiedad — página completa */}
-      <PlanoConstruccion planoSrc={planoSrc} />
+      {/* Plano / croquis de la propiedad — sección 17 */}
+      <PlanoConstruccion planoSrc={planoSrc} expediente={expediente} />
 
-      {/* Cédula profesional — página completa vertical */}
-      <CedulaProfesional cedulaSrc={cedulaSrc} />
+      {/* Cédula profesional — sección 18 */}
+      <CedulaProfesional cedulaSrc={cedulaSrc} expediente={expediente} />
     </Document>
   )
 }
