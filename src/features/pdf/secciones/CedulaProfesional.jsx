@@ -10,7 +10,7 @@ export default function CedulaProfesional({ cedulaSrc, expediente }) {
       <Text style={styles.seccionTitulo}>18. CÉDULA PROFESIONAL DEL PERITO VALUADOR</Text>
       <Image
         src={cedulaSrc}
-        style={{ width: '100%', flex: 1, objectFit: 'contain', marginTop: 4 }}
+        style={{ width: '100%', height: 620, objectFit: 'contain', marginTop: 4 }}
       />
       <PiePagina expediente={expediente} />
     </Page>
