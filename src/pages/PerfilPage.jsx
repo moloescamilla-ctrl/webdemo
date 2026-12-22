@@ -3,11 +3,12 @@ import { usePeritoPerfil } from '@/hooks/usePeritoPerfil'
 import { UserCircle, Upload, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 
 export function PerfilPage() {
-  const { perfil, loading, guardando, error, guardarPerfil, subirFirma } = usePeritoPerfil()
+  const { perfil, loading, guardando, error, guardarPerfil, subirFirma, subirCedula } = usePeritoPerfil()
   const [nombre, setNombre] = useState('')
   const [cedula, setCedula] = useState('')
   const [exito, setExito] = useState(false)
   const firmaRef = useRef(null)
+  const cedulaRef = useRef(null)
 
   useEffect(() => {
     if (perfil) {
@@ -30,6 +31,12 @@ export function PerfilPage() {
     const file = e.target.files?.[0]
     if (!file) return
     await subirFirma(file)
+  }
+
+  const handleCedula = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    await subirCedula(file)
   }
 
   if (loading) return (
@@ -147,6 +154,46 @@ export function PerfilPage() {
         >
           {guardando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           {perfil?.firma_url ? 'Reemplazar firma' : 'Subir firma'}
+        </button>
+      </div>
+
+      {/* Cédula profesional */}
+      <div className="mt-8 pt-6 border-t border-gray-200">
+        <h2 className="text-base font-semibold text-gray-900 mb-1">Cédula profesional</h2>
+        <p className="text-sm text-gray-500 mb-4">
+          Imagen de tu cédula profesional. Se agregará como página final en el PDF del avalúo.
+          Oriéntala de forma vertical (retrato) para que se muestre completa.
+        </p>
+
+        {perfil?.cedula_url ? (
+          <div className="mb-4">
+            <img
+              src={perfil.cedula_url}
+              alt="Cédula profesional"
+              className="max-h-80 object-contain border border-gray-200 rounded-lg bg-white p-2"
+            />
+          </div>
+        ) : (
+          <div className="mb-4 h-32 flex items-center justify-center border border-dashed border-gray-300 rounded-lg bg-gray-50">
+            <p className="text-sm text-gray-400">Sin cédula registrada</p>
+          </div>
+        )}
+
+        <input
+          ref={cedulaRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          onChange={handleCedula}
+          className="hidden"
+        />
+        <button
+          type="button"
+          onClick={() => cedulaRef.current?.click()}
+          disabled={guardando}
+          className="flex items-center gap-2 border border-gray-300 hover:border-gray-400 bg-white text-sm font-medium text-gray-700 px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
+        >
+          {guardando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+          {perfil?.cedula_url ? 'Reemplazar cédula' : 'Subir cédula'}
         </button>
       </div>
     </div>

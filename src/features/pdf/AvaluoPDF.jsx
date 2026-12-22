@@ -18,6 +18,7 @@ import Fotografias              from './secciones/Fotografias'
 import ResumenEjecutivo         from './secciones/ResumenEjecutivo'
 import Firma                    from './secciones/Firma'
 import PlanoConstruccion        from './secciones/PlanoConstruccion'
+import CedulaProfesional        from './secciones/CedulaProfesional'
 
 export function AvaluoPDF({ datos }) {
   const {
@@ -36,6 +37,7 @@ export function AvaluoPDF({ datos }) {
     perfil,
     firmaPerito,
     mapaComparables,
+    cedulaSrc,
   } = datos
 
   const folio = expediente?.folio || expediente?.id?.slice(0, 8).toUpperCase() || 'AVALUO'
@@ -106,6 +108,9 @@ export function AvaluoPDF({ datos }) {
 
       {/* Plano / croquis de la propiedad — página completa */}
       <PlanoConstruccion planoSrc={planoSrc} />
+
+      {/* Cédula profesional — página completa vertical */}
+      <CedulaProfesional cedulaSrc={cedulaSrc} />
     </Document>
   )
 }

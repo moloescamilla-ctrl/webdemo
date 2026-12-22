@@ -14,7 +14,7 @@ export function usePeritoPerfil() {
       if (!user) { setLoading(false); return }
       supabase
         .from('profiles')
-        .select('id, nombre, email, cedula, firma_url')
+        .select('id, nombre, email, cedula, firma_url, cedula_url')
         .eq('id', user.id)
         .single()
         .then(({ data, error: err }) => {
@@ -34,7 +34,7 @@ export function usePeritoPerfil() {
         .from('profiles')
         .update({ nombre, cedula })
         .eq('id', user.id)
-        .select('id, nombre, email, cedula, firma_url')
+        .select('id, nombre, email, cedula, firma_url, cedula_url')
         .single()
       if (err) throw err
       if (!data) throw new Error('No se pudo guardar el perfil')
@@ -74,5 +74,31 @@ export function usePeritoPerfil() {
     return true
   }, [])
 
-  return { perfil, loading, guardando, error, guardarPerfil, subirFirma }
+  const subirCedula = useCallback(async (file) => {
+    setGuardando(true)
+    setError(null)
+    const { data: { user } } = await supabase.auth.getUser()
+    const ext = file.name.split('.').pop().toLowerCase() || 'png'
+    const path = `cedulas/${user.id}/cedula.${ext}`
+
+    const { error: upErr } = await supabase.storage
+      .from(BUCKET)
+      .upload(path, file, { contentType: file.type, upsert: true })
+    if (upErr) { setError(upErr.message); setGuardando(false); return false }
+
+    const { data: { publicUrl } } = supabase.storage.from(BUCKET).getPublicUrl(path)
+
+    const { data, error: dbErr } = await supabase
+      .from('profiles')
+      .upsert({ id: user.id, cedula_url: publicUrl }, { onConflict: 'id' })
+      .select()
+      .single()
+    if (dbErr) { setError(dbErr.message); setGuardando(false); return false }
+
+    setPerfil(prev => ({ ...prev, cedula_url: data.cedula_url }))
+    setGuardando(false)
+    return true
+  }, [])
+
+  return { perfil, loading, guardando, error, guardarPerfil, subirFirma, subirCedula }
 }
