@@ -52,6 +52,8 @@ const emptyCaptura = {
   precioTotal: '',
   fuente: '',
   fecha: '',
+  liga: '',
+  telefono: '',
   notas: '',
 }
 
@@ -70,6 +72,8 @@ const newComp = (override = {}) => ({
   factorConservacion: '1.00',
   fuente: '',
   fecha: '',
+  liga: '',
+  telefono: '',
   ...override,
 })
 
@@ -179,8 +183,10 @@ export function MetodoComparativoForm({ onGuardar, onChange, guardando, superfic
       superficie:  captura.superficie,
       precioTotal: captura.precioTotal,
       factorSuperficie: fs,
-      fuente: captura.fuente,
-      fecha:  captura.fecha,
+      fuente:    captura.fuente,
+      fecha:     captura.fecha,
+      liga:      captura.liga.trim(),
+      telefono:  captura.telefono.trim(),
     })
     setComps(prev => {
       const updated = [...prev, nuevo]
@@ -305,6 +311,24 @@ export function MetodoComparativoForm({ onGuardar, onChange, guardando, superfic
               <Label>Fecha de información</Label>
               <Input name="fecha" type="date" value={captura.fecha} onChange={handleCaptura} />
             </div>
+            <div className="space-y-1">
+              <Label>Liga / URL de la publicación <span className="text-gray-400 font-normal">(opcional)</span></Label>
+              <Input
+                name="liga"
+                value={captura.liga}
+                onChange={handleCaptura}
+                placeholder="https://www.inmuebles24.com/..."
+              />
+            </div>
+            <div className="space-y-1">
+              <Label>Teléfono de contacto <span className="text-gray-400 font-normal">(opcional)</span></Label>
+              <Input
+                name="telefono"
+                value={captura.telefono}
+                onChange={handleCaptura}
+                placeholder="229 123 4567"
+              />
+            </div>
             <div className="sm:col-span-2 space-y-1">
               <Label>Notas <span className="text-gray-400 font-normal">(opcional)</span></Label>
               <Input
@@ -413,10 +437,28 @@ export function MetodoComparativoForm({ onGuardar, onChange, guardando, superfic
                           onChange={e => updateComp(comp.id, 'descripcion', e.target.value)}
                           className="w-full text-sm bg-transparent border-0 focus:outline-none text-gray-800 placeholder-gray-300"
                         />
-                        {(comp.fuente || comp.fecha) && (
-                          <p className="text-[10px] text-gray-400 mt-0.5 leading-tight">
-                            {[comp.fuente, comp.fecha].filter(Boolean).join(' · ')}
-                          </p>
+                        {(comp.fuente || comp.fecha || comp.telefono || comp.liga) && (
+                          <div className="mt-0.5 space-y-0.5">
+                            {(comp.fuente || comp.fecha) && (
+                              <p className="text-[10px] text-gray-400 leading-tight">
+                                {[comp.fuente, comp.fecha].filter(Boolean).join(' · ')}
+                              </p>
+                            )}
+                            {comp.telefono && (
+                              <p className="text-[10px] text-gray-500 leading-tight">📞 {comp.telefono}</p>
+                            )}
+                            {comp.liga && (
+                              <a
+                                href={comp.liga}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[10px] text-blue-500 hover:underline leading-tight block truncate max-w-[180px]"
+                                title={comp.liga}
+                              >
+                                🔗 {comp.liga}
+                              </a>
+                            )}
+                          </div>
                         )}
                       </td>
                       <td className="px-3 py-2">
