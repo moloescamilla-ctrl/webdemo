@@ -10,6 +10,7 @@ import { MetodoResidualForm } from '@/features/metodo-residual/MetodoResidualFor
 import { CroquisUploader } from '@/features/croquis/CroquisUploader'
 import { FotosUploader } from '@/features/fotos/FotosUploader'
 import { PlanoUploader } from '@/features/fotos/PlanoUploader'
+import { MapaComparablesUploader } from '@/features/fotos/MapaComparablesUploader'
 import { EntornoForm } from '@/features/entorno/EntornoForm'
 import { CaracteristicasTerrenoForm } from '@/features/terreno/CaracteristicasTerrenoForm'
 import { DescripcionConstruccionForm } from '@/features/construccion/DescripcionConstruccionForm'
@@ -183,6 +184,7 @@ export function EditarExpedientePage() {
   const [datos, setDatos] = useState(null)
   const [croquisUrl, setCroquisUrl] = useState(undefined)
   const [planoUrl, setPlanoUrl] = useState(undefined)
+  const [mapaComparablesUrl, setMapaComparablesUrl] = useState(undefined)
 
   if (loading) {
     return (
@@ -682,6 +684,20 @@ export function EditarExpedientePage() {
               direccion: [expediente.calle, expediente.colonia].filter(Boolean).join(', '),
             }}
           />
+          {metodoComparativo && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Mapa de ubicación de comparables</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <MapaComparablesUploader
+                  expedienteId={id}
+                  currentUrl={mapaComparablesUrl !== undefined ? mapaComparablesUrl : (metodoComparativo?.mapa_url ?? null)}
+                  onSaved={setMapaComparablesUrl}
+                />
+              </CardContent>
+            </Card>
+          )}
         </div>
       )}
       {tab === 'fotos' && (

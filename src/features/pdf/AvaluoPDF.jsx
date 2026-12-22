@@ -35,6 +35,7 @@ export function AvaluoPDF({ datos }) {
     planoSrc,
     perfil,
     firmaPerito,
+    mapaComparables,
   } = datos
 
   const folio = expediente?.folio || expediente?.id?.slice(0, 8).toUpperCase() || 'AVALUO'
@@ -75,7 +76,7 @@ export function AvaluoPDF({ datos }) {
           <MetodoFisico metodo={metodoFisico} inspeccion={inspeccion} />
         )}
         {metodoComparativo && (
-          <MetodoComparativo metodo={metodoComparativo} />
+          <MetodoComparativo metodo={metodoComparativo} mapaComparablesSrc={mapaComparables} />
         )}
         {metodoRentas && (
           <MetodoRentasSec metodo={metodoRentas} />

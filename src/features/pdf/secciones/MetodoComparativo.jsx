@@ -1,8 +1,8 @@
-import { Text, View } from '@react-pdf/renderer'
+import { Text, View, Image } from '@react-pdf/renderer'
 import { styles, COLORES } from '../estilos'
 import { sa, formatCurrency, formatNumber } from '../utils'
 
-export default function MetodoComparativo({ metodo }) {
+export default function MetodoComparativo({ metodo, mapaComparablesSrc }) {
   if (!metodo) return null
 
   const comparables = (metodo.comparables || []).filter(c => c.precioM2Homologado > 0)
@@ -79,6 +79,16 @@ export default function MetodoComparativo({ metodo }) {
         <Text style={styles.resultadoLabel}>Valor comparativo total</Text>
         <Text style={styles.resultadoValor}>{formatCurrency(metodo.valor_comparativo_total)}</Text>
       </View>
+
+      {mapaComparablesSrc && (
+        <View style={{ marginTop: 8 }}>
+          <Text style={[styles.campoLabel, { marginBottom: 4 }]}>Ubicación de comparables en la zona</Text>
+          <Image
+            src={mapaComparablesSrc}
+            style={{ width: '100%', height: 180, objectFit: 'contain', borderRadius: 4 }}
+          />
+        </View>
+      )}
     </View>
   )
 }

@@ -48,7 +48,11 @@ function BotonDescargarPDF({ datos, fileName }) {
       if (datos.perfil?.firma_url) {
         firmaPerito = await fetchBase64(datos.perfil.firma_url).catch(() => null)
       }
-      const blob = await pdf(<AvaluoPDF datos={{ ...datos, croquisSrc, planoSrc, firmaPerito }} />).toBlob()
+      let mapaComparables = null
+      if (datos.metodoComparativo?.mapa_url) {
+        mapaComparables = await fetchBase64(datos.metodoComparativo.mapa_url).catch(() => null)
+      }
+      const blob = await pdf(<AvaluoPDF datos={{ ...datos, croquisSrc, planoSrc, firmaPerito, mapaComparables }} />).toBlob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
