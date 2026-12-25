@@ -13,6 +13,7 @@ import { PlanoUploader } from '@/features/fotos/PlanoUploader'
 import { MapaComparablesUploader } from '@/features/fotos/MapaComparablesUploader'
 import { EntornoForm } from '@/features/entorno/EntornoForm'
 import { CaracteristicasTerrenoForm } from '@/features/terreno/CaracteristicasTerrenoForm'
+import { ConsultaSueloWidget } from '@/features/suelo/ConsultaSueloWidget'
 import { DescripcionConstruccionForm } from '@/features/construccion/DescripcionConstruccionForm'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -594,13 +595,26 @@ export function EditarExpedientePage() {
       )}
 
       {tab === 'terreno' && (
-        <CaracteristicasTerrenoForm
-          key={terreno?.id ?? 'terreno-nuevo'}
-          initialValues={terreno}
-          onGuardar={handleGuardarTerreno}
-          guardando={guardando}
-          submitLabel={okTab === 'terreno' ? '✓ Guardado' : (terreno ? 'Actualizar terreno' : 'Guardar terreno')}
-        />
+        <div className="space-y-5">
+          <CaracteristicasTerrenoForm
+            key={terreno?.id ?? 'terreno-nuevo'}
+            initialValues={terreno}
+            onGuardar={handleGuardarTerreno}
+            guardando={guardando}
+            submitLabel={okTab === 'terreno' ? '✓ Guardado' : (terreno ? 'Actualizar terreno' : 'Guardar terreno')}
+          />
+          <Card>
+            <CardHeader>
+              <CardTitle>Consulta de valor de suelo</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ConsultaSueloWidget
+                latInicial={d.latitud ?? null}
+                lngInicial={d.longitud ?? null}
+              />
+            </CardContent>
+          </Card>
+        </div>
       )}
 
       {tab === 'construccion' && (

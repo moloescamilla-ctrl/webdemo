@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Map, BookOpen, UploadCloud, BarChart2, History, Loader2, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowLeft, Map, BookOpen, UploadCloud, BarChart2, History, PenLine, Loader2, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react'
 import { CatalogoNormativo } from '@/features/suelo/CatalogoNormativo'
 import { ImportadorGeoJSON } from '@/features/suelo/ImportadorGeoJSON'
+import { DibujarZona } from '@/features/suelo/DibujarZona'
 import { useCatalogo, useInstrumentos } from '@/hooks/useCatalogo'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
@@ -10,9 +11,10 @@ import { formatCurrency } from '@/lib/utils'
 
 const TABS = [
   { id: 'catalogo',  label: 'Catálogo normativo', icon: BookOpen    },
-  { id: 'importar',  label: 'Importar GeoJSON',   icon: UploadCloud },
-  { id: 'cortes',    label: 'Cerrar corte',        icon: BarChart2   },
-  { id: 'historico', label: 'Histórico',           icon: History     },
+  { id: 'dibujar',   label: 'Dibujar zona',        icon: PenLine     },
+  { id: 'importar',  label: 'Importar GeoJSON',    icon: UploadCloud },
+  { id: 'cortes',    label: 'Cerrar corte',         icon: BarChart2   },
+  { id: 'historico', label: 'Histórico',            icon: History     },
 ]
 
 const CONFIABILIDAD_LABEL = {
@@ -337,7 +339,7 @@ export function AdminSueloPage() {
           <div className="flex items-center justify-center h-32">
             <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
           </div>
-        ) : !instrumentoId && tab !== 'historico' ? (
+        ) : !instrumentoId && tab !== 'historico' && tab !== 'dibujar' ? (
           <div className="text-sm text-gray-500 text-center py-12">
             No hay instrumentos normativos configurados.
           </div>
@@ -349,6 +351,16 @@ export function AdminSueloPage() {
                 cargando={cargandoCatalogo}
                 onSave={actualizarFila}
               />
+            )}
+            {tab === 'dibujar' && (
+              <div className="h-[calc(100vh-200px)] min-h-[500px]">
+                <DibujarZona
+                  instrumentoId={instrumentoId}
+                  instrumentos={instrumentos}
+                  municipioId={municipioId}
+                  onGuardado={recargar}
+                />
+              </div>
             )}
             {tab === 'importar' && (
               <ImportadorGeoJSON
